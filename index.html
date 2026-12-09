@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple to-do application to organize daily tasks.">
+  <title>TaskFlow | To-Do App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✓</div>
+        <div>
+          <p class="eyebrow">YOUR PERSONAL PLANNER</p>
+          <h1>TaskFlow</h1>
+        </div>
+      </div>
+      <span class="today-label" id="today-label">Stay organized</span>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">MAKE TODAY COUNT</p>
+      <h2>One task at a time.</h2>
+      <p class="welcome-text">A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="summary-card" aria-live="polite">
+      <div>
+        <p class="summary-label">YOUR PROGRESS</p>
+        <p class="summary-count" id="task-count">Loading your tasks...</p>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="task-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR LIST</p>
+          <h2>My tasks</h2>
+        </div>
+        <span class="task-badge" id="task-badge">0 tasks</span>
+      </div>
+
+      <form id="task-form" class="add-form">
+        <label class="sr-only" for="task-input">Enter a new task</label>
+        <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off">
+        <button type="submit" class="add-button"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+      <p id="form-message" class="form-message" role="alert"></p>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        Loading your tasks...
+      </div>
+      <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <span>Small steps. Big achievements.</span>
+      <span>TaskFlow</span>
+    </footer>
+  </main>
+</body>
+</html>
